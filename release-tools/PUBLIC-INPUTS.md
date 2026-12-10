@@ -2,21 +2,9 @@
 
 `public_inputs.py` and `public-catalog.json` here are the sources. Export these two files, `public_lifecycle.py` and `release_web.py` byte-for-byte to each product's `installer/` before reviewing its commit. Compare both files with `cmp`; they are bootstrap code/data, not additions to the installed TradeCore wheel. `test_public_inputs.py` is the offline contract test (`python3.11 -IB test_public_inputs.py -v`). Ordinary operators run the product wrappers, not this module.
 
-## Publication contract — not an announcement of available assets
+## Git tag publication
 
-After separate owner/contributor, rights, notices and public-history approval:
-
-1. Enable immutable GitHub Releases on the owner repositories `amiroo2021/tradecore`, `amiroo2021/kam` and `amiroo2021/unitrade`. Ensure the actual public product clone has the reviewed bootstrap on its ordinary default branch, without rewriting earlier public history. A branch alone is **not** release approval. If a non-destructive integration changes a product commit, review that exact public candidate and its tree again before tagging it.
-2. For the proposed immutable TradeCore release `v0.1.0a6`, attach **only** the reviewed `tradecore-0.1.0a6-py3-none-any.whl` with SHA-256 `f80187704a0306ce367d7f4265df6e60e582bd7adfe8aca3ebe210ca10bb68e7`. Wheel provenance is source commit `6590ef587c2fcae3f0068480cf7203aa7c252cef`, not a new build from the docs/bootstrap commit. Finish all draft assets before publishing. If that asset is not approved, do not publish; the ordinary installer cannot substitute a different wheel.
-3. For **each product separately**, prepare the initial release `v0.1.0a6` on its final reviewed commit. Attach one `release-target.json` asset in the draft, with the following literal keys and values (replace the two angle-bracket placeholders; revision is exactly 40 lowercase hex):
-
-   ```json
-   {"product":"<kam or unitrade>","tag":"v0.1.0a6","target":"linux-x86_64-cp311-release-v1","revision":"<reviewed full product commit>","tradecore_sha256":"f80187704a0306ce367d7f4265df6e60e582bd7adfe8aca3ebe210ca10bb68e7"}
-   ```
-
-   Publish only after approval; confirm GitHub reports the release immutable, its tag resolves to that commit, and its asset state is `uploaded` with a SHA-256 digest. Do not move an earlier tag. The compatible channel sorts `v0.1.0aN` numerically (`N >= 5`); use the same target ID only for the same product runtime/custody ABI and core pin. A new incompatible family needs a new explicit channel. A mutable release, stray tag, local branch/HEAD, incomplete asset, digest mismatch or non-HTTPS source is not a fallback. When offline, use the separately authorized advanced path rather than bypassing release identity.
-
-This trusts the owner account's publication decisions and GitHub's authenticated HTTPS API and immutable release contract, not a detached offline signing key. The signed-in browser, a token, `gh`, a configurable mirror and a resolved `origin` are not installer inputs. The bootstrap itself must come from the trusted named product repository. Clone/checkout uses only the exact selected commit. No project assets were published as part of preparing these files.
+Publish version tags from the canonical public repositories by SSH. Never move a published tag. The products select a compatible product tag, read RELEASE.json at its resolved commit and fetch only that exact revision. Each product pins the TradeCore tag commit and SHA-256 of the approved wheel in `packages/` of that Git tree. No Releases API, separate descriptor or uploaded asset is required. Git reads prefer existing SSH access and otherwise use public HTTPS. Release branches do not replace existing default branches. Only the first-party distribution is stored here; external inputs remain pinned upstream downloads.
 
 ## Dependency sources
 

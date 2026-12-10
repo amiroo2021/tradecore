@@ -19,49 +19,11 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def service(repo, serial, *, compatible=True, immutable=True):
-    tag = 'v0.1.0a' + str(serial)
-    base = pi.API + pi.OWNER + '/' + repo
-    rev = f'{serial:040x}'
-    target = {'product': repo, 'tag': tag, 'revision': rev, 'target': pi.TARGET if compatible else 'other',
-              'tradecore_sha256': pi.CORE_HASH}
-    body = json.dumps(target).encode()
-    url = f'https://github.com/{pi.OWNER}/{repo}/releases/download/{tag}/release-target.json'
-    asset = {'name': 'release-target.json', 'state': 'uploaded', 'browser_download_url': url,
-             'digest': 'sha256:' + digest(body)}
-    release = {'tag_name': tag, 'immutable': immutable, 'draft': False, 'published_at': 'fixture', 'assets': [asset]}
-    return release, {url: body, base + '/commits/' + tag: json.dumps({'sha': rev}).encode()}
-
-
 class Inputs(unittest.TestCase):
-    def test_compatible_not_head(self):
-        for repo in ('kam', 'unitrade'):
-            with self.subTest(repo=repo):
-                base = pi.API + pi.OWNER + '/' + repo
-                rows, responses = [], {}
-                for i, compatible, immutable in [(5, True, True), (9, True, False), (8, False, True), (7, True, True)]:
-                    row, data = service(repo, i, compatible=compatible, immutable=immutable)
-                    rows.append(row); responses.update(data)
-                responses[base + '/releases?per_page=30&page=1'] = json.dumps(rows).encode()
-                def send(url, sink, limit):
-                    sink.write(responses[url])
-                with patch.object(pi, 'transfer', send):
-                    self.assertEqual(pi.select_revision(repo, '/not/a/checkout'), f'{7:040x}')
-                    responses[base + '/commits/v0.1.0a7'] = b'{"sha":"main"}'
-                    with self.assertRaisesRegex(ValueError, 'commit mismatch'):
-                        pi.select_revision(repo, None)
-                    responses[rows[-1]['assets'][0]['browser_download_url']] += b' '
-                    with self.assertRaisesRegex(ValueError, 'metadata digest'):
-                        pi.select_revision(repo, None)
-
-    def test_unpublished_or_missing_asset(self):
-        with patch.object(pi, 'metadata', return_value=[]), self.assertRaisesRegex(ValueError, 'not authorized'):
-            pi.select_revision('kam', None)
-        release, _ = service('kam', 5)
-        for key, value in [('draft', True), ('immutable', False), ('assets', [])]:
-            bad = copy.deepcopy(release); bad[key] = value
-            with self.assertRaises(ValueError):
-                pi.asset(bad, 'kam', 'release-target.json')
+    def test_tag_selection(self):
+        with patch.object(pi, 'git_tags', return_value={'v0.1.0a6':'a'*40,'v0.1.0a8':'b'*40},create=True), patch.object(pi, 'git_manifest', create=True) as manifest, patch.object(pi,'transfer',side_effect=AssertionError('unexpected HTTPS release lookup')):
+            manifest.side_effect=lambda repo, rev: {'product':repo,'target':pi.TARGET,'release_series':'0.1.0a8' if rev=='b'*40 else '0.1.0a6','wheel_sha256':'0'*64 if rev=='b'*40 else pi.CORE_HASH}
+            self.assertEqual(pi.select_revision('kam',None),'a'*40)
 
     def test_https_boundaries(self):
         for url in ['http://files.pythonhosted.org/a', 'https://files.pythonhosted.org.example/a',
@@ -115,7 +77,7 @@ class Inputs(unittest.TestCase):
                 responses = {url: pip_bytes, core['url']: core_bytes}
                 with patch.object(pi, 'select_revision', return_value='a'*40), patch.object(pi, 'clean') as clean, \
                         patch.object(pi, 'admin'), patch.object(pi, 'CORE_HASH', core_hash), \
-                        patch.object(pi, 'core_asset', return_value=core), \
+                        patch.object(pi, 'core_asset', return_value=core_bytes), \
                         patch.object(pi, 'transfer', lambda url,sink: sink.write(responses[url])):
                     cache = pi.acquire(repo, checkout, root/'result')
                     self.assertEqual(clean.call_count, 2)
