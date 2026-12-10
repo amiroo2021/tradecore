@@ -1257,9 +1257,9 @@
     "component": {
       "bom-ref": "tradecore",
       "name": "tradecore",
-      "purl": "pkg:pypi/tradecore@0.1.0a6",
+      "purl": "pkg:pypi/tradecore@0.1.0a7",
       "type": "library",
-      "version": "0.1.0a6"
+      "version": "0.1.0a7"
     }
   },
   "specVersion": "1.5",

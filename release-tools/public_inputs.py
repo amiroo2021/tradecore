@@ -17,8 +17,8 @@ import urllib.request
 import zipfile
 
 OWNER = 'amiroo2021'
-CORE = 'tradecore-0.1.0a6-py3-none-any.whl'
-CORE_HASH = 'f80187704a0306ce367d7f4265df6e60e582bd7adfe8aca3ebe210ca10bb68e7'
+CORE = 'tradecore-0.1.0a7-py3-none-any.whl'
+CORE_HASH = '15508d06ba95f7efcef2be352f7356c3db7acac722729a1ab41750f508b05cbc'
 TARGET = 'linux-x86_64-cp311-release-v1'
 HOSTS = {'github.com', 'release-assets.githubusercontent.com',
          'codeload.github.com', 'files.pythonhosted.org'}

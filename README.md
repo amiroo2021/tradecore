@@ -1,4 +1,4 @@
-# TradeCore 0.1.0a6
+# TradeCore 0.1.0a7
 
 TradeCore is the library shared by KAM Classic (direct execution) and UniTrade (one authenticated local Unix-socket backend). It provides venue integrations, strategy/planning, positions and reporting, browser assets and shared trading contracts. It runs no service and grants no execution authority. `release-tools/` contains the canonical pre-install bootstrap exported with each product; those tools are not in the wheel.
 

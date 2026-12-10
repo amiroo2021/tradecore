@@ -4,7 +4,7 @@ build-backend = "uv_build"
 
 [project]
 name = "tradecore"
-version = "0.1.0a6"
+version = "0.1.0a7"
 description = "Shared trading contracts and deterministic ladder math for KAM and UniTrade"
 requires-python = ">=3.11"
 readme = "README.md"
