@@ -1,0 +1,31 @@
+[build-system]
+requires = ["uv_build==0.12.17"]
+build-backend = "uv_build"
+
+[project]
+name = "tradecore"
+version = "0.1.0a6"
+description = "Shared trading contracts and deterministic ladder math for KAM and UniTrade"
+requires-python = ">=3.11"
+readme = "README.md"
+license-files = ["notices/*.txt"]
+dependencies = []
+
+[project.optional-dependencies]
+# SDK 1.1.9 supports the product's protected urllib3 2.7 runtime.
+lighter = ["lighter-sdk==1.1.9", "requests==2.33.0", "urllib3==2.7.0", "websockets==15.0.1"]
+arcus = ["cryptography==50.0.0", "requests==2.33.0"]
+edgex = ["edgex-python-sdk==2.0.0"]
+hyperliquid = ["eth-account==0.13.7", "hyperliquid-python-sdk==0.24.0", "msgpack==1.2.2"]
+hibachi = ["eth-keys==0.8.0"]
+nado = ["eth-account==0.13.7"]
+pacifica = ["base58==2.1.1", "solders==0.29.0"]
+perpl = ["cryptography==50.0.0", "websocket-client==1.9.2"]
+qfex = ["websocket-client==1.9.2"]
+raydium = ["cryptography==50.0.0", "requests==2.33.0"]
+reya = ["eth-account==0.13.7"]
+rise = ["eth-abi==6.0.0", "eth-account==0.13.7", "eth-utils==5.3.1"]
+aster = ["eth-account==0.13.7"]
+bulk = ["base58==2.1.1", "PyNaCl==1.6.2"]
+vestmarkets = ["eth-abi==6.0.0", "eth-account==0.13.7", "web3==7.16.0"]
+aftermath-signer = ["PyNaCl==1.6.2", "pysui-fastcrypto==0.7.7"]

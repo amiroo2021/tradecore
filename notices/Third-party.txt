@@ -1,0 +1,5 @@
+TradingView Lightweight Charts™ v4.2.0 — Copyright (c) 2024 TradingView, Inc. https://www.tradingview.com/
+Both browser surfaces contain the unmodified standalone distribution. Preserve its header, Apache 2.0 text, upstream attribution notice and a link visible to end users. The npm archive does not supply the referenced NOTICE; exact attribution and its rendering must be resolved before publication. Upstream identifies portions of Microsoft tslib under 0BSD and a dependency on fancy-canvas 2.1.0 (npm declares MIT; license text and copyright attribution not supplied by that archive). Do not assume clearance for the bundle, icons or branding.
+
+Release attribution update:
+Lightweight Charts 4.2.0: retain the original 2024 bundle banner, Apache-2.0 license and separate verbatim TradingView NOTICE. Its 2023 date is as supplied upstream. Both chart pages display the notice and link. Microsoft tslib: see Microsoft-tslib-0BSD.txt. fancy-canvas 2.1.0: see fancy-canvas-MIT.txt. These components retain their respective terms.

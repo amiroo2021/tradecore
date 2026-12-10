@@ -1,0 +1,3 @@
+# Security policy
+
+This is a review candidate, not a supported production release. Report suspected vulnerabilities privately to the distributor's maintainer using an independently authenticated channel; no public intake or response SLA is established. Do not attach credentials, addresses, signed transactions, journals, real receipts, or account/Telegram identifiers. Supply a synthetic offline reproducer. Do not test live accounts. If exposure is suspected, stop write admission, preserve protected evidence and coordinate credential handling with the owner. Do not replay unknown operations or delete journals to clear an error.

@@ -1,0 +1,110 @@
+{
+  "dynamic": {
+    "tradecore.telegram.spot": [
+      "product plugin spot-agent shims"
+    ],
+    "tradecore.venues.x_lighter_agent": [
+      "lighter (provided by lighter-sdk); implementation recognizes lighter_sdk and zklighter spellings, not authorized substitute distributions"
+    ]
+  },
+  "productBindings": [
+    "plugins (host API; not a PyPI dependency)",
+    "FastAPI and Starlette (host route registration); supply product-qualified pair, not an unconditional base requirement"
+  ],
+  "static": {
+    "src/tradecore/telegram/perp.py": [
+      "plugins"
+    ],
+    "src/tradecore/telegram/progress.py": [
+      "plugins"
+    ],
+    "src/tradecore/telegram/protection_ui.py": [
+      "plugins"
+    ],
+    "src/tradecore/telegram/receipt_keyboard.py": [
+      "plugins"
+    ],
+    "src/tradecore/telegram/spot.py": [
+      "plugins"
+    ],
+    "src/tradecore/venues/_apex_sdk.py": [
+      "apexomni"
+    ],
+    "src/tradecore/venues/_sui_signer.py": [
+      "nacl",
+      "pysui_fastcrypto"
+    ],
+    "src/tradecore/venues/x_arcus_agent.py": [
+      "cryptography",
+      "requests"
+    ],
+    "src/tradecore/venues/x_aster_agent.py": [
+      "eth_account"
+    ],
+    "src/tradecore/venues/x_bulk_agent.py": [
+      "base58",
+      "nacl"
+    ],
+    "src/tradecore/venues/x_edgex_agent.py": [
+      "edgex_sdk"
+    ],
+    "src/tradecore/venues/x_hibachi_agent.py": [
+      "eth_keys"
+    ],
+    "src/tradecore/venues/x_hyperliquid_agent.py": [
+      "eth_account",
+      "hyperliquid"
+    ],
+    "src/tradecore/venues/x_hyperliquid_spot_ladder.py": [
+      "hyperliquid",
+      "msgpack"
+    ],
+    "src/tradecore/venues/x_lighter_agent.py": [
+      "requests",
+      "websockets"
+    ],
+    "src/tradecore/venues/x_nado_agent.py": [
+      "eth_account"
+    ],
+    "src/tradecore/venues/x_pacifica_agent.py": [
+      "base58",
+      "solders"
+    ],
+    "src/tradecore/venues/x_perpl_agent.py": [
+      "cryptography",
+      "websocket"
+    ],
+    "src/tradecore/venues/x_qfex_agent.py": [
+      "websocket"
+    ],
+    "src/tradecore/venues/x_raydium_agent.py": [
+      "cryptography",
+      "requests"
+    ],
+    "src/tradecore/venues/x_reya_agent.py": [
+      "eth_account"
+    ],
+    "src/tradecore/venues/x_rise_agent.py": [
+      "eth_abi",
+      "eth_account",
+      "eth_utils"
+    ],
+    "src/tradecore/venues/x_vestmarkets_agent.py": [
+      "eth_abi",
+      "eth_account",
+      "web3"
+    ],
+    "src/tradecore/web_registration.py": [
+      "fastapi",
+      "starlette"
+    ],
+    "src/tradecore/webtrade2_routes.py": [
+      "fastapi",
+      "starlette"
+    ],
+    "src/tradecore/webtrade_routes.py": [
+      "fastapi",
+      "starlette"
+    ]
+  }
+}
